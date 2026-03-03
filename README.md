@@ -102,3 +102,71 @@ int main() {
     }
     return 0;
 }
+ students.push_back(Student(index, name));
+    ofstream outFile("students.csv", ios::app); 
+    if (outFile.is_open()) {
+        // If file is empty, write header first
+        outFile.seekp(0, ios::end);
+        if (outFile.tellp() == 0) outFile << "Index Number,Student Name\n";
+        students.back().saveToFile(outFile);
+        outFile.close();
+    }
+}
+
+int main() {
+    vector<Student> students;
+    int choice = 0;
+    while (choice != 3) {
+        cout << "\n1. Register Student\n2. Mark Attendance (Excel)\n3. Exit\nChoice: ";
+        if (!(cin >> choice)) { cin.clear(); cin.ignore(1000, '\n'); continue; }
+        if (choice == 1) registerStudent(students);
+        else if (choice == 2) {
+            if (students.empty()) { cout << "No students registered!\n"; continue; }
+            string code, start, dur;
+            cout << "Course Code: "; cin >> code;
+            cout << "Start Time: "; cin >> start;
+            cout << "Duration: "; cin >> dur;
+            AttendanceSession session(code, "2026_02_28", start, dur);
+            for (size_t i = 0; i < students.size(); ++i) {
+                string stat; cout << "Status for " << students[i].getName() << " (P/A): "; cin >> stat;
+                session.addRecord(students[i].getIndex(), students[i].getName(), stat);
+            }
+            session.saveToFile();
+        }
+    }
+    return 0;
+}
+ students.push_back(Student(index, name));
+    ofstream outFile("students.csv", ios::app); 
+    if (outFile.is_open()) {
+        // If file is empty, write header first
+        outFile.seekp(0, ios::end);
+        if (outFile.tellp() == 0) outFile << "Index Number,Student Name\n";
+        students.back().saveToFile(outFile);
+        outFile.close();
+    }
+}
+
+int main() {
+    vector<Student> students;
+    int choice = 0;
+    while (choice != 3) {
+        cout << "\n1. Register Student\n2. Mark Attendance (Excel)\n3. Exit\nChoice: ";
+        if (!(cin >> choice)) { cin.clear(); cin.ignore(1000, '\n'); continue; }
+        if (choice == 1) registerStudent(students);
+        else if (choice == 2) {
+            if (students.empty()) { cout << "No students registered!\n"; continue; }
+            string code, start, dur;
+            cout << "Course Code: "; cin >> code;
+            cout << "Start Time: "; cin >> start;
+            cout << "Duration: "; cin >> dur;
+            AttendanceSession session(code, "2026_02_28", start, dur);
+            for (size_t i = 0; i < students.size(); ++i) {
+                string stat; cout << "Status for " << students[i].getName() << " (P/A): "; cin >> stat;
+                session.addRecord(students[i].getIndex(), students[i].getName(), stat);
+            }
+            session.saveToFile();
+        }
+    }
+    return 0;
+}
